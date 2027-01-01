@@ -10,8 +10,9 @@ Los actores son quienes usan el programa:
 
 | Actor | Qué hace |
 |---|---|
-| **Guardia** | Busca casas y residentes, registra ingresos y salidas, y ve quién está dentro. |
-| **Administrador** | Hace todo lo del guardia y, además, registra y edita casas, dueños y residentes. |
+| **Guardia** | Busca casas y residentes, registra ingresos y salidas, y ve quién está dentro, según sus permisos. |
+| **Administrador** | Hace todo lo del guardia y, además, registra y edita casas, dueños y residentes; crea usuarios y gestiona roles. |
+| **Usuario con rol personalizado** | Usa únicamente las funciones que el administrador haya habilitado para su rol. |
 
 También hay personas que aparecen en los datos, pero no usan el programa:
 
@@ -37,7 +38,17 @@ Lista de quién está dentro, con un botón para marcar la salida de cada person
 Búsqueda por casa, nombre o carnet, y revisión de ingresos por fecha.
 
 ### 6. Inicio de sesión
-El guardia registra ingresos y salidas. El administrador además edita casas y dueños.
+Cada usuario inicia sesión con su propia cuenta. No habrá registro público: solo el administrador puede crear usuarios. El primer administrador se creará de forma controlada al configurar el sistema; las contraseñas se guardarán como hash, no en texto plano.
+
+### 7. Roles y permisos
+Habrá roles iniciales de **administrador** y **guardia**. El administrador podrá crear roles personalizados, asignarles permisos y asignar esos roles a los usuarios. Los permisos se elegirán de un catálogo de acciones implementadas en el programa; crear un rol no crea funcionalidades nuevas.
+
+Los permisos distinguirán entre **ver** y **modificar** cada parte del sistema. Por ejemplo, un rol podrá ver casas sin poder editarlas, o ver quién está dentro sin poder registrar ingresos ni salidas. El administrador podrá configurar estas opciones para los roles personalizados.
+
+La gestión de usuarios y roles quedará reservada al administrador: ningún rol personalizado podrá conceder esos permisos. Spring Boot comprobará los permisos en cada operación de la API; ocultar botones en las pantallas no será la única protección.
+
+### 8. Pantalla principal
+Tras iniciar sesión, cada usuario verá un dashboard. Las opciones visibles dependerán de sus permisos: accesos, personas dentro, búsquedas y gestión de casas o personas cuando corresponda. La gestión de usuarios y roles aparecerá solo para el administrador.
 
 ## Ejemplo de uso
 
@@ -75,11 +86,12 @@ SQLite será la base de datos inicial porque el programa funcionará en una sola
 
 - [x] Instalar Java 25, Node.js y npm
 - [x] Crear el proyecto de Spring Boot
-- [ ] Conectar SQLite
+- [x] Conectar SQLite
+- [ ] Administrador inicial e inicio de sesión
+- [ ] Gestión de usuarios, roles y permisos
 - [ ] Casas y dueños
 - [ ] Ingresos y salidas
-- [ ] Inicio de sesión
-- [ ] Pantallas con Bootstrap
+- [ ] Pantallas de login y dashboard con Bootstrap
 - [ ] Integración con Electron
 - [ ] Instalador y actualizaciones
 
